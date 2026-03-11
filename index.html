@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Gambar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            padding-top: 48px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            padding: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar a {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 8px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .navbar a:last-child {
+            border-right: none;
+        }
+
+        .navbar a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        /* .navbar a.active {
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            border-bottom: 3px solid #fff;
+        } */
+
+        .container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            padding: 0;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+            min-height: auto;
+        }
+
+        .slide-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0;
+            box-shadow: none;
+            animation: fadeIn 0.8s ease-in;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .keyboard-hint {
+            position: fixed;
+            top: 55px;
+            left: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 12px;
+            border-radius: 5px;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 60px;
+            }
+
+            .navbar {
+                padding: 8px 0;
+            }
+
+            .navbar a {
+                padding: 10px 4px;
+                font-size: 10px;
+                min-width: 70px;
+            }
+
+            .keyboard-hint {
+                top: 65px;
+                left: 10px;
+                font-size: 11px;
+            }
+
+            .slide {
+                margin: 20px 0;
+            }
+        }
+
+        /* Dark theme scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="#slide-1">Beranda</a>
+        <a href="#slide-2">Wilayah</a>
+        <a href="#slide-3">Statistik</a>
+        <a href="#slide-4">Drone</a>
+        <a href="#slide-5">Login Admin</a>
+        <a href="#slide-6">Dashboard Admin</a>
+        <a href="#slide-7">Galeri Admin</a>
+        <a href="#slide-8">Drone Admin</a>
+        <a href="#slide-9">Sequence Diagram</a>
+        <a href="#slide-10">Flowchart</a>
+    </div>
+
+    <!-- <div class="keyboard-hint">↑ ↓ untuk navigasi manual</div> -->
+
+    <div class="container">
+        <!-- Gambar 1 -->
+        <div class="slide" id="slide-1">
+            <div class="slide-content">
+                <img src="gambar/1beranda.png" alt="Beranda">
+            </div>
+        </div>
+
+        <!-- Gambar 2 -->
+        <div class="slide" id="slide-2">
+            <div class="slide-content">
+                <img src="gambar/2wilayah.png" alt="Wilayah">
+            </div>
+        </div>
+
+        <!-- Gambar 3 -->
+        <div class="slide" id="slide-3">
+            <div class="slide-content">
+                <img src="gambar/3statistik.png" alt="Statistik">
+            </div>
+        </div>
+
+        <!-- Gambar 4 -->
+        <div class="slide" id="slide-4">
+            <div class="slide-content">
+                <img src="gambar/4drone.png" alt="Drone">
+            </div>
+        </div>
+
+        <!-- Gambar 5 -->
+        <div class="slide" id="slide-5">
+            <div class="slide-content">
+                <img src="gambar/5login_admin.png" alt="Login Admin">
+            </div>
+        </div>
+
+        <!-- Gambar 6 -->
+        <div class="slide" id="slide-6">
+            <div class="slide-content">
+                <img src="gambar/6dashboard_Admin.png" alt="Dashboard Admin">
+            </div>
+        </div>
+
+        <!-- Gambar 7 -->
+        <div class="slide" id="slide-7">
+            <div class="slide-content">
+                <img src="gambar/7galeri_Admin.png" alt="Galeri Admin">
+            </div>
+        </div>
+
+        <!-- Gambar 8 -->
+        <div class="slide" id="slide-8">
+            <div class="slide-content">
+                <img src="gambar/8drone_admin.png" alt="Drone Admin">
+            </div>
+        </div>
+
+        <!-- Gambar 9 -->
+        <div class="slide" id="slide-9">
+            <div class="slide-content">
+                <img src="gambar/9sequence_diagram.png" alt="Sequence Diagram">
+            </div>
+        </div>
+
+        <!-- Gambar 10 -->
+        <div class="slide" id="slide-10">
+            <div class="slide-content">
+                <img src="gambar/10flowchart_integrasi.png" alt="Flowchart Integrasi">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let autoScrollEnabled = true;
+        let autoScrollInterval;
+        let currentSlide = 1;
+        const SCROLL_DELAY = 4000; // 4 detik per slide
+        const TOTAL_SLIDES = 10;
+
+        function startAutoScroll() {
+            autoScrollInterval = setInterval(() => {
+                // Cek apakah masih ada slide berikutnya
+                if (currentSlide < TOTAL_SLIDES) {
+                    window.scrollBy({
+                        top: window.innerHeight + 30,
+                        behavior: 'smooth'
+                    });
+                    currentSlide++;
+                } else {
+                    // Stop auto scroll di halaman terakhir
+                    stopAutoScroll();
+                }
+            }, SCROLL_DELAY);
+        }
+
+        function stopAutoScroll() {
+            clearInterval(autoScrollInterval);
+        }
+
+        // Track current slide saat scroll
+        window.addEventListener('scroll', () => {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((slide, index) => {
+                const rect = slide.getBoundingClientRect();
+                if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
+                    currentSlide = index + 1;
+                    updateNavbar(index + 1);
+                }
+            });
+        });
+
+        // Update navbar active state
+        function updateNavbar(slideNum) {
+            const navLinks = document.querySelectorAll('.navbar a');
+            navLinks.forEach((link, index) => {
+                if (index + 1 === slideNum) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Start auto scroll on load
+        window.addEventListener('load', () => {
+            startAutoScroll();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+                stopAutoScroll();
+                if (currentSlide < TOTAL_SLIDES) {
+                    window.scrollBy({
+                        top: window.innerHeight + 30,
+                        behavior: 'smooth'
+                    });
+                    currentSlide++;
+                }
+                autoScrollEnabled = false;
+            } else if (e.key === 'ArrowUp') {
+                stopAutoScroll();
+                if (currentSlide > 1) {
+                    window.scrollBy({
+                        top: -(window.innerHeight + 30),
+                        behavior: 'smooth'
+                    });
+                    currentSlide--;
+                }
+                autoScrollEnabled = false;
+            }
+        });
+
+        // Resume auto scroll setelah user berhenti interaksi
+        let resetTimeout;
+        document.addEventListener('wheel', () => {
+            stopAutoScroll();
+            clearTimeout(resetTimeout);
+            resetTimeout = setTimeout(() => {
+                if (currentSlide < TOTAL_SLIDES) {
+                    startAutoScroll();
+                }
+            }, 10000);
+        });
+
+        // Handle navbar clicks
+        document.querySelectorAll('.navbar a').forEach((link, index) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                stopAutoScroll();
+                const slideId = 'slide-' + (index + 1);
+                document.getElementById(slideId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                currentSlide = index + 1;
+                updateNavbar(index + 1);
+            });
+        });
+    </script>
+</body>
+</html>
